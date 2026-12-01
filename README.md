@@ -59,6 +59,19 @@ La configuration locale par défaut est déjà définie dans
 
 Dans phpMyAdmin, utiliser le serveur `mariadb` avec ces mêmes identifiants.
 
+## Requêtes SQL sans JPA
+
+L'exemple `GET /api/users/sql-user-profile?username=admin` utilise
+`JdbcTemplate`, situé dans `Repository/User/JdbcUserRepository.java`.
+La requête SQL et le mapping des colonnes sont écrits manuellement ; le `?`
+est remplacé par un paramètre lié, ce qui évite de concaténer une entrée
+utilisateur dans le SQL. Le chemin reste `Controller -> Service -> Repository`.
+
+Cette approche ne crée pas d'entité ORM : `UserProfileQueryDTO` est seulement
+une projection du résultat. L'application conserve toutefois ses repositories
+JPA existants pour les autres fonctionnalités ; cet exemple montre comment
+introduire une requête JDBC ciblée sans en dépendre.
+
 ## Arrêt
 
 ```bash
