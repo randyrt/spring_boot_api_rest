@@ -42,7 +42,7 @@ public class SecurityConfig {
         return args -> {
             var admin = userRepository.findByUsername("admin");
             if (admin.isEmpty()) {
-                userRepository.save(new com.dev.demo.Entity.User.User(
+                userRepository.save(new com.dev.demo.Entity.User.UserEntity(
                         "admin", passwordEncoder.encode("admin123"),
                         "admin@example.com", "USER"));
             } else if (admin.get().getEmail() == null) {

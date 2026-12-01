@@ -1,7 +1,7 @@
 package com.dev.demo.Service.Profile;
 
-import com.dev.demo.Entity.Profile.Profile;
-import com.dev.demo.Entity.User.User;
+import com.dev.demo.Entity.Profile.ProfileEntity;
+import com.dev.demo.Entity.User.UserEntity;
 import com.dev.demo.Repository.Profile.ProfileRepository;
 import com.dev.demo.Repository.User.UserRepository;
 
@@ -21,28 +21,28 @@ public class ProfileService {
         this.userRepository = userRepository;
     }
 
-    public Profile create(String username, String phoneNumber, String address,
+    public ProfileEntity create(String username, String phoneNumber, String address,
                           String city, String postalCode) {
-        User user = findUser(username);
+        UserEntity user = findUser(username);
         if (user.getProfile() != null) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT, "Un profil existe déjà pour cet utilisateur");
         }
 
         return profileRepository.save(
-                new Profile(user, phoneNumber, address, city, postalCode));
+                new ProfileEntity(user, phoneNumber, address, city, postalCode));
     }
 
-    public Profile findByUsername(String username) {
-        User user = findUser(username);
+    public ProfileEntity findByUsername(String username) {
+        UserEntity user = findUser(username);
         return profileRepository.findByUserId(user.getId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Profil introuvable"));
     }
 
-    public Profile update(String username, String phoneNumber, String address,
+    public ProfileEntity update(String username, String phoneNumber, String address,
                           String city, String postalCode) {
-        Profile profile = findByUsername(username);
+        ProfileEntity profile = findByUsername(username);
         profile.setPhoneNumber(phoneNumber);
         profile.setAddress(address);
         profile.setCity(city);
@@ -54,7 +54,7 @@ public class ProfileService {
         profileRepository.delete(findByUsername(username));
     }
 
-    private User findUser(String username) {
+    private UserEntity findUser(String username) {
         return userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Utilisateur introuvable"));

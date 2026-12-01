@@ -1,6 +1,6 @@
 package com.dev.demo.Entity.User;
 
-import com.dev.demo.Entity.Profile.Profile;
+import com.dev.demo.Entity.Profile.ProfileEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -12,7 +12,7 @@ import jakarta.persistence.OneToOne;
 
 @Entity
 @Table(name = "users")
-public class User {
+public class UserEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,12 +32,12 @@ public class User {
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL,
             orphanRemoval = true)
-    private Profile profile;
+    private ProfileEntity profile;
 
-    protected User() {
+    protected UserEntity() {
     }
 
-    public User(String username, String password, String email, String role) {
+    public UserEntity(String username, String password, String email, String role) {
         this.username = username;
         this.password = password;
         this.email = email;
@@ -68,11 +68,11 @@ public class User {
         return role;
     }
 
-    public Profile getProfile() {
+    public ProfileEntity getProfile() {
         return profile;
     }
 
-    public void setProfile(Profile profile) {
+    public void setProfile(ProfileEntity profile) {
         this.profile = profile;
         if (profile != null && profile.getUser() != this) {
             profile.setUser(this);

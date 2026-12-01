@@ -1,6 +1,6 @@
 package com.dev.demo.Service.Auth;
 
-import com.dev.demo.Entity.User.User;
+import com.dev.demo.Entity.User.UserEntity;
 import com.dev.demo.Repository.User.UserRepository;
 
 import java.time.Instant;
@@ -54,7 +54,7 @@ public class AuthService {
                     "Cet email existe déjà");
         }
 
-        User user = userRepository.save(new User(
+        UserEntity user = userRepository.save(new UserEntity(
                 username, passwordEncoder.encode(password), email, "USER"));
 
         return Map.of(

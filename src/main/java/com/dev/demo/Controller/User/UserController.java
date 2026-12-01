@@ -1,8 +1,8 @@
 package com.dev.demo.Controller.User;
 
 import com.dev.demo.DTO.ApiResponse.ApiResponse;
-import com.dev.demo.Entity.Profile.Profile;
-import com.dev.demo.Entity.User.User;
+import com.dev.demo.Entity.Profile.ProfileEntity;
+import com.dev.demo.Entity.User.UserEntity;
 import com.dev.demo.Service.User.UserService;
 
 import org.springframework.security.core.Authentication;
@@ -22,12 +22,12 @@ public class UserController {
 
     @GetMapping("/user-profile")
     public ApiResponse<UserResponse> getCurrentUser(Authentication authentication) {
-        User user = userService.findByUsernameWithProfile(authentication.getName());
+        UserEntity user = userService.findByUsernameWithProfile(authentication.getName());
         return new ApiResponse<>("Utilisateur récupéré avec succès", toResponse(user));
     }
 
-    private UserResponse toResponse(User user) {
-        Profile profile = user.getProfile();
+    private UserResponse toResponse(UserEntity user) {
+        ProfileEntity profile = user.getProfile();
         ProfileResponse profileResponse = profile == null ? null : new ProfileResponse(
                 profile.getId(), profile.getPhoneNumber(), profile.getAddress(),
                 profile.getCity(), profile.getPostalCode());

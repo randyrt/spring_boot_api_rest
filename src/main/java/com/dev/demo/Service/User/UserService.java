@@ -1,6 +1,6 @@
 package com.dev.demo.Service.User;
 
-import com.dev.demo.Entity.User.User;
+import com.dev.demo.Entity.User.UserEntity;
 import com.dev.demo.Repository.User.UserRepository;
 
 import org.springframework.http.HttpStatus;
@@ -16,7 +16,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public User findByUsernameWithProfile(String username) {
+    public UserEntity findByUsernameWithProfile(String username) {
         return userRepository.findWithProfileByUsername(username)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Utilisateur introuvable"));

@@ -1,7 +1,7 @@
 package com.dev.demo.Controller.Profile;
 
 import com.dev.demo.DTO.ApiResponse.ApiResponse;
-import com.dev.demo.Entity.Profile.Profile;
+import com.dev.demo.Entity.Profile.ProfileEntity;
 import com.dev.demo.DTO.ProfileDTOValidator.ProfileRequestDTOValidator;
 import com.dev.demo.Service.Profile.ProfileService;
 
@@ -56,7 +56,7 @@ public class ProfileController {
         return new ApiResponse<>("Profil supprimé avec succès", null);
     }
 
-    private ProfileResponse toResponse(Profile profile) {
+    private ProfileResponse toResponse(ProfileEntity profile) {
         return new ProfileResponse(profile.getId(), profile.getPhoneNumber(),
                 profile.getAddress(), profile.getCity(), profile.getPostalCode());
     }

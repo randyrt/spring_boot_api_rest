@@ -1,6 +1,6 @@
 package com.dev.demo.Entity.Profile;
 
-import com.dev.demo.Entity.User.User;
+import com.dev.demo.Entity.User.UserEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -13,7 +13,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "profiles")
-public class Profile {
+public class ProfileEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,12 +33,12 @@ public class Profile {
 
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false, unique = true)
-    private User user;
+    private UserEntity user;
 
-    protected Profile() {
+    protected ProfileEntity() {
     }
 
-    public Profile(User user, String phoneNumber, String address,
+    public ProfileEntity(UserEntity user, String phoneNumber, String address,
                    String city, String postalCode) {
         this.user = user;
         this.phoneNumber = phoneNumber;
@@ -83,11 +83,11 @@ public class Profile {
         this.postalCode = postalCode;
     }
 
-    public User getUser() {
+    public UserEntity getUser() {
         return user;
     }
 
-    public void setUser(User user) {
+    public void setUser(UserEntity user) {
         this.user = user;
     }
 }
