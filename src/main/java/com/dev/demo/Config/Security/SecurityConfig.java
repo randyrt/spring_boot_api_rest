@@ -2,7 +2,6 @@ package com.dev.demo.Config.Security;
 
 import com.dev.demo.Repository.User.UserRepository;
 
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -34,22 +33,6 @@ public class SecurityConfig {
                         .roles(user.getRole())
                         .build())
                 .orElseThrow(() -> new UsernameNotFoundException("Utilisateur introuvable"));
-    }
-
-    @Bean
-    CommandLineRunner createDefaultUser(UserRepository userRepository,
-                                        PasswordEncoder passwordEncoder) {
-        return args -> {
-            var admin = userRepository.findByUsername("admin");
-            if (admin.isEmpty()) {
-                userRepository.save(new com.dev.demo.Entity.User.UserEntity(
-                        "admin", passwordEncoder.encode("admin123"),
-                        "admin@example.com", "USER"));
-            } else if (admin.get().getEmail() == null) {
-                admin.get().setEmail("admin@example.com");
-                userRepository.save(admin.get());
-            }
-        };
     }
 
     @Bean

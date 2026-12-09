@@ -25,26 +25,31 @@ http://localhost:8081. Utiliser `localhost` dans le navigateur plutôt que
 
 ## Authentification
 
-Les endpoints de l'application nécessitent un JWT. Par défaut, les identifiants
-de développement sont `admin` / `admin123`.
+Les endpoints protégés nécessitent un JWT. Aucun utilisateur n'est créé au
+démarrage : créez d'abord un compte avec la route d'inscription.
+
+Créer un compte :
+
+```bash
+curl -X POST http://localhost:8080/api/auth/register \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"monutilisateur","email":"moi@example.com","password":"mon-mot-de-passe"}'
+```
 
 Obtenir un token :
 
 ```bash
 curl -X POST http://localhost:8080/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"username":"admin","email":"admin@example.com","password":"admin123"}'
+  -d '{"username":"monutilisateur","email":"moi@example.com","password":"mon-mot-de-passe"}'
 ```
 
-Puis appeler `/hello` avec la valeur du champ `token` retourné :
+Puis appeler le tableau de bord `/api/dashboard` avec la valeur du champ `token` retourné :
 
 ```bash
-curl http://localhost:8080/api/hello \
+curl http://localhost:8080/api/dashboard \
   -H 'Authorization: Bearer VOTRE_TOKEN'
 ```
-
-Les identifiants peuvent être modifiés avec les variables d'environnement
-`APP_USERNAME` et `APP_PASSWORD`.
 
 ## Connexion à la base
 
