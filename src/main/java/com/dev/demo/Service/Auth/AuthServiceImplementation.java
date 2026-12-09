@@ -99,6 +99,7 @@ public class AuthServiceImplementation implements AuthService {
                 "token", token,
                 "tokenType", "Bearer",
                 "expiresIn", 3600,
+                "message", "Connexion réussie",
                 "redirectUrl", "/api/dashboard");
     }
 }
