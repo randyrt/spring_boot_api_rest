@@ -13,7 +13,7 @@ sont lancés dans Docker.
 Depuis la racine du projet :
 
 ```bash
-docker compose up -d mariadb phpmyadmin
+docker "compose up -d mariadb phpmyadmin" ou "docker compose up" ou "docker compose up -d"
 ./mvnw spring-boot:run
 ```
 
