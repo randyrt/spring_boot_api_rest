@@ -30,7 +30,7 @@ public class ProfileController {
     @PostMapping("/post")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<ProfileResponse> create(@Valid @RequestBody ProfileRequestDTOValidator request,
-                                               Authentication authentication) {
+            Authentication authentication) {
         ProfileResponse response = toResponse(profileService.create(authentication.getName(),
                 request.phoneNumber(), request.address(), request.city(), request.postalCode()));
         return new ApiResponse<>("Profil créé avec succès", response);
@@ -44,7 +44,7 @@ public class ProfileController {
 
     @PutMapping("/put")
     public ApiResponse<ProfileResponse> update(@Valid @RequestBody ProfileRequestDTOValidator request,
-                                               Authentication authentication) {
+            Authentication authentication) {
         ProfileResponse response = toResponse(profileService.update(authentication.getName(),
                 request.phoneNumber(), request.address(), request.city(), request.postalCode()));
         return new ApiResponse<>("Profil mis à jour avec succès", response);
@@ -62,6 +62,6 @@ public class ProfileController {
     }
 
     public record ProfileResponse(Long id, String phoneNumber, String address,
-                                  String city, String postalCode) {
+            String city, String postalCode) {
     }
 }

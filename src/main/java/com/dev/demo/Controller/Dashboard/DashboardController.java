@@ -13,7 +13,6 @@ public class DashboardController {
     public Map<String, Object> dashboard(Authentication authentication) {
         return Map.of(
                 "message", "Bienvenue sur le tableau de bord",
-                "username", authentication.getName()
-        );
+                "username", authentication.getName());
     }
 }

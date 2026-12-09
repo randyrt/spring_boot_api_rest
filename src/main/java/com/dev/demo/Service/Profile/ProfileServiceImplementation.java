@@ -16,14 +16,14 @@ public class ProfileServiceImplementation implements ProfileService {
     private final UserRepository userRepository;
 
     public ProfileServiceImplementation(ProfileRepository profileRepository,
-                                         UserRepository userRepository) {
+            UserRepository userRepository) {
         this.profileRepository = profileRepository;
         this.userRepository = userRepository;
     }
 
     @Override
     public ProfileEntity create(String username, String phoneNumber, String address,
-                                String city, String postalCode) {
+            String city, String postalCode) {
         UserEntity user = findUser(username);
         if (user.getProfile() != null) {
             throw new ResponseStatusException(
@@ -44,7 +44,7 @@ public class ProfileServiceImplementation implements ProfileService {
 
     @Override
     public ProfileEntity update(String username, String phoneNumber, String address,
-                                String city, String postalCode) {
+            String city, String postalCode) {
         ProfileEntity profile = findByUsername(username);
         profile.setPhoneNumber(phoneNumber);
         profile.setAddress(address);

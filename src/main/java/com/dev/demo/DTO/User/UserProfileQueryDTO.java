@@ -6,13 +6,13 @@ package com.dev.demo.DTO.User;
  * à la réponse HTTP.
  */
 public record UserProfileQueryDTO(
-        Long userId,
-        String username,
-        String email,
-        String role,
-        Long profileId,
-        String phoneNumber,
-        String address,
-        String city,
-        String postalCode) {
+                Long userId,
+                String username,
+                String email,
+                String role,
+                Long profileId,
+                String phoneNumber,
+                String address,
+                String city,
+                String postalCode) {
 }

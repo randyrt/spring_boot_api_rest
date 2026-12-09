@@ -1,8 +1,9 @@
 package com.dev.demo.Repository.User;
 
-import com.dev.demo.DTO.User.UserProfileQueryDTO;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+
+import com.dev.demo.DTO.User.UserProfileQueryDTO;
 
 import java.util.List;
 import java.util.Optional;

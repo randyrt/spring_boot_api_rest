@@ -44,19 +44,20 @@ public class UserController {
 
     private UserResponse toResponse(UserEntity user) {
         ProfileEntity profile = user.getProfile();
-        ProfileResponse profileResponse = profile == null ? null : new ProfileResponse(
-                profile.getId(), profile.getPhoneNumber(), profile.getAddress(),
-                profile.getCity(), profile.getPostalCode());
+        ProfileResponse profileResponse = profile == null ? null
+                : new ProfileResponse(
+                        profile.getId(), profile.getPhoneNumber(), profile.getAddress(),
+                        profile.getCity(), profile.getPostalCode());
 
         return new UserResponse(user.getId(), user.getUsername(), user.getEmail(),
                 user.getRole(), profileResponse);
     }
 
     public record UserResponse(Long id, String username, String email, String role,
-                               ProfileResponse profile) {
+            ProfileResponse profile) {
     }
 
     public record ProfileResponse(Long id, String phoneNumber, String address,
-                                  String city, String postalCode) {
+            String city, String postalCode) {
     }
 }
