@@ -95,6 +95,10 @@ public class AuthServiceImplementation implements AuthService {
                 .build();
 
         String token = jwtEncoder.encode(JwtEncoderParameters.from(claims)).getTokenValue();
-        return Map.of("token", token, "tokenType", "Bearer", "expiresIn", 3600);
+        return Map.of(
+                "token", token,
+                "tokenType", "Bearer",
+                "expiresIn", 3600,
+                "redirectUrl", "/api/dashboard");
     }
 }
